@@ -216,7 +216,9 @@
         })
         .then(function (content) {
           // 6. write data
-          document.write(content);
+          // Use innerHTML instead of document.write() to avoid destroying
+          // browser extension content scripts (e.g. Vimium)
+          document.documentElement.innerHTML = content;
         })
         .catch(function (err) {
           showMainPage();
